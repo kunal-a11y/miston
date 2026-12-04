@@ -36,6 +36,10 @@ jobs:
           persist-credentials: false
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
+      - name: Build bundled PC hosting manager
+        run: |
+          ./scripts/local-hosting/build.ps1
+          if (!(Test-Path src-tauri/local-hosting/MistonHosting.exe)) { throw 'Missing hosting manager' }
       - name: Build and sign Windows installer
         env:
           VERSION: ${{ needs.version.outputs.name }}
